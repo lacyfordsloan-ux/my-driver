@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+:root {
+  --background: #131313;
+  --foreground: #E5E2E1;
+  
+  --surface: #131313;
+  --surface-container-lowest: #0e0e0e;
+  --surface-container-low: #1C1B1B;
+  --surface-container-high: #2A2A2A;
+  --surface-container-highest: #353535;
+  --surface-variant: #353535;
+  
+  --primary: #FFB4A8;
+  --primary-container: #FF5540;
+  
+  --on-surface: #E5E2E1;
+  --on-surface-variant: #ebbbb4;
+  --outline-variant: #603E39;
+  --surface-tint: #ffb4a8;
+
+  /* Safe Areas for notched phones */
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-surface: var(--surface);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-variant: var(--surface-variant);
+
+  --color-primary: var(--primary);
+  --color-primary-container: var(--primary-container);
+
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline-variant: var(--outline-variant);
+  --color-surface-tint: var(--surface-tint);
+
+  --font-manrope: var(--font-manrope);
+  --font-inter: var(--font-inter);
+}
+
+/* ─── Base Reset ─────────────────────────────────────── */
+*, *::before, *::after {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: auto; /* Allow normal scrolling behavior */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ─── App shell — allow natural scrolling ─────────── */
+#__next, main {
+  overscroll-behavior-y: auto;
+}
+
+/* ─── Custom Scrollbar for Premium Feel 👋 ───────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 180, 168, 0.1);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 180, 168, 0.2);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 180, 168, 0.1) transparent;
+}
+
+/* ─── Input font fix — prevents iOS auto-zoom ───────── */
+input, select, textarea {
+  font-size: 16px !important;
+}
+
+/* ─── Prevent text selection on interactive UI ───────── */
+button, nav, header {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ─── Bottom nav above iPhone home indicator ─────────── */
+.safe-bottom {
+  padding-bottom: calc(1.5rem + var(--sab));
+}
+
+/* ─── Dynamic viewport height (handles mobile address bar) */
+.h-dvh { height: 100dvh; }
+.min-h-dvh { min-height: 100dvh; }
+
+/* ─── Smooth momentum scroll for scrollable areas ─────── */
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+
+/* ══════════════════════════════════════════════════════
+   App Shell — Responsive Layout
+   Mobile  (<1024px): centered narrow column (max 500px)
+   Desktop (≥1024px): full-width sidebar + content row
+   ══════════════════════════════════════════════════════ */
+
+/* Mobile default — mimics old layout */
+.app-shell {
+  display: flex;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+.app-content {
+  width: 100%;
+  max-width: 500px;
+  background: #121212;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  box-shadow: 0 0 100px rgba(0,0,0,0.5);
+}
+
+/* Desktop — sidebar + content side-by-side */
+@media (min-width: 1024px) {
+  .app-shell {
+    justify-content: flex-start;
+    align-items: stretch;
+  }
+
+  .app-content {
+    max-width: none;
+    flex: 1;
+    background: #0f0f0f;
+    overflow-x: hidden;
+    box-shadow: none;
+  }
+}
+
+/* ─── Desktop: hide mobile-only menu button ───────────── */
+@media (min-width: 1024px) {
+  .mobile-menu-btn {
+    display: none !important;
+  }
+}
+
+/* ─── Desktop: remove mobile bottom nav ──────────────── */
+@media (min-width: 1024px) {
+  .mobile-bottom-nav {
+    display: none !important;
+  }
+}
+
+/* ─── Desktop: remove mobile FAB bottom offset ───────── */
+@media (min-width: 1024px) {
+  .mobile-fab {
+    bottom: 2rem !important;
+  }
+}
+
+/* ─── Desktop header ──────────────────────────────────── */
+@media (min-width: 1024px) {
+  .app-header {
+    max-width: none !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+  }
+
+  .app-header-fixed {
+    /* On desktop, header is relative to app-content, not full window */
+    position: sticky !important;
+    top: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
+/* ─── Desktop content wrapper ─────────────────────────── */
+@media (min-width: 1024px) {
+  .page-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+}
+
+/* ─── Desktop: bottom nav becomes left sidebar nav ────── */
+@media (min-width: 1024px) {
+  .desktop-grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .desktop-grid-3col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .role-cards-desktop {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   Desktop CTA (bottom button) wrapper
+   On mobile  : full-width fixed/sticky as before
+   On desktop : max-width centered, not glued to edges
+   ══════════════════════════════════════════════════════ */
+.desktop-cta-wrapper {
+  width: 100%;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  background: linear-gradient(to top, #131313 60%, transparent);
+  padding-top: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .desktop-cta-wrapper {
+    /* On desktop: don't fix to viewport, just sit at bottom of scrollable area */
+    position: static !important;
+    background: linear-gradient(to top, #0f0f0f 60%, transparent);
+    max-width: 540px;
+    margin: 0 auto;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Fixed headers become sticky on desktop so they don't go full-viewport */
+  .app-header-fixed {
+    position: sticky !important;
+    top: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════
+   Splash screen animations
+   ══════════════════════════════════════════════════════ */
+
+/* Машина.png — реалистичная эмуляция подвески */
+@keyframes suspension {
+  0%   { transform: translate(-50%, -50%) rotate(-1.5deg) translateY(0px);   }
+  12%  { transform: translate(-50%, -50%) rotate(-2.5deg) translateY(-4px);  }
+  25%  { transform: translate(-50%, -50%) rotate(0deg)    translateY(-7px);  }
+  38%  { transform: translate(-50%, -50%) rotate(2.5deg)  translateY(-4px);  }
+  50%  { transform: translate(-50%, -50%) rotate(1.5deg)  translateY(0px);   }
+  62%  { transform: translate(-50%, -50%) rotate(0.5deg)  translateY(-3px);  }
+  75%  { transform: translate(-50%, -50%) rotate(-0.8deg) translateY(-5px);  }
+  88%  { transform: translate(-50%, -50%) rotate(-1.2deg) translateY(-2px);  }
+  100% { transform: translate(-50%, -50%) rotate(-1.5deg) translateY(0px);   }
+}
+
+@keyframes splash-fadein {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.92); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
